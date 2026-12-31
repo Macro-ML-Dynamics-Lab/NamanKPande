@@ -15,6 +15,8 @@ document.addEventListener("DOMContentLoaded", () => {
   function updateCarousel() {
     currentIndex = Math.min(currentIndex, lastIndex());
     const n = count();
+    document.querySelector('#range').textContent = (n === 1 ? currentIndex + 1 : (currentIndex + 1) + '–' + (currentIndex + n)) + ' of ' + items.length;
+    items.forEach((item,i) => item.inert = i < currentIndex || i >= currentIndex + n);
     const width = track.getBoundingClientRect().width;
     const ratios = images.map(img => img.naturalHeight ? img.naturalWidth / img.naturalHeight : 2);
     const sum = ratios.slice(currentIndex, currentIndex + n).reduce((a, b) => a + b, 0);
@@ -73,8 +75,30 @@ document.addEventListener("DOMContentLoaded", () => {
     mobile.addEventListener('change', updateCarousel);
     tablet.addEventListener('change', updateCarousel);
     updateCarousel();
+    const playback = document.querySelector('#playback');
+    let playing = !reducedMotion.matches;
+    function showPlayback() {
+        playback.textContent = playing ? 'Pause' : 'Play';
+        playback.setAttribute('aria-label', playback.textContent + ' slideshow');
+    }
+    showPlayback();
+    playback.addEventListener('click', () => {
+        playing = !playing;
+        showPlayback();
+    });
+    reducedMotion.addEventListener('change', () => {
+        playing = !reducedMotion.matches;
+        showPlayback();
+    });
+    carouselContainer.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        const frameFocused = track.contains(document.activeElement);
+        move(event.key === 'ArrowRight' ? 1 : -1);
+        if (frameFocused) items[currentIndex].querySelector('button').focus({preventScroll:true});
+    });
     setInterval(() => {
-      if (!reducedMotion.matches && !document.hidden && !carouselContainer.matches(':hover') && !fullscreenOverlay?.offsetWidth) move(1);
+      if (playing && !document.hidden && !carouselContainer.matches(':hover, :has(:focus-visible)') && !fullscreenOverlay?.offsetWidth) move(1);
     }, 3000);
   }
 
@@ -150,15 +174,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* ---------------- Clickable Publication List ---------------- */
-  const publicationItems = document.querySelectorAll('.education-section ol li[data-link]');
-  publicationItems.forEach(li => {
-    li.style.cursor = 'pointer';
-    li.addEventListener('click', () => {
-      const link = li.getAttribute('data-link');
-      if (link) window.open(link, '_blank');
-    });
-  });
+
 });
 
 // Drive the banner from scroll position so scrolling back reverses the transition.

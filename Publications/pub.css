@@ -1057,37 +1057,14 @@ footer {
         max-width: 96%;
         text-wrap: balance;
     }
-    header .banner > h1:only-child {
+    /* The decorative SVG shares this banner with the persistent page title. */
+    header .banner > h1 {
+        position: relative;
+        z-index: 1;
         transform: scale(calc(1 - .55 * var(--progress)));
-    }
-    header .banner > h2:first-of-type {
-        font-size: clamp(1.2rem, 5vw, 1.6rem);
-        transform: scale(calc(1 - .1 * var(--progress)));
-    }
-    header .banner > h1:not(:only-child),
-    header .banner > h2 + h2 {
-        position: absolute;
-        opacity: calc(1 - var(--fade));
-        pointer-events: none;
-    }
-    header .banner > h1:not(:only-child) {
-        bottom: calc(50% + 1.9rem);
-        transform: translateY(calc(-18px * var(--fade))) scale(calc(1 - .08 * var(--fade)));
-    }
-    header .banner > h2 + h2 {
-        top: calc(50% + 1.9rem);
-        transform: translateY(calc(14px * var(--fade))) scale(calc(1 - .05 * var(--fade)));
     }
 }
 @media screen and (max-width: 1080px) {
     html { --full-banner: 200px; --small-banner: 52px; }
-    header .banner > h1:only-child { transform: scale(calc(1 - .35 * var(--progress))); }
-    header .banner > h1:not(:only-child) {
-        font-size: clamp(1.45rem, 7.4vw, 2rem);
-        bottom: calc(50% + 1.5rem);
-    }
-    header .banner > h2 + h2 { top: calc(50% + 1.5rem); }
-}
-@media screen and (prefers-reduced-motion: reduce) {
-    header .banner > h1:not(:only-child), header .banner > h2 + h2 { transform: none; }
+    header .banner > h1 { transform: scale(calc(1 - .35 * var(--progress))); }
 }

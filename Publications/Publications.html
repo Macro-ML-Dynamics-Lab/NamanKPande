@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Naman Pande | Portfolio</title>
+  <title>Research | Naman Pande</title>
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
   <link rel="stylesheet" href="pub.css">
+  <link rel="stylesheet" href="../interactions.css">
 </head>
 
-<body>
+<body id="top">
   <header>
     <nav class="top-right">
       <button class="hamburger" aria-label="Toggle navigation menu">
@@ -19,19 +20,20 @@
       <div class="nav-links">
         <a href="../index.html">About Me</a>
         <a href="../Education/Educational_Background.html">Education</a>
-        <a href="../Publications/Publications.html">Research</a>
+        <a aria-current="page" href="../Publications/Publications.html">Research</a>
         <a href="#TE">Teaching and Experience</a>
       </div>
     </nav>
 
     <div class="banner">
+    <svg class="flow-lines" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"></svg>
       <h1>Research</h1>
     </div>
   </header>
 
   <section class="education-section">
     <h3>Publications</h3>
-    <h4>Recent Publications</h4>
+    <div class="gallery-head"><h4>Recent Publications</h4><div class="gallery-controls"><span id="range"></span><button type="button" id="playback">Pause</button></div></div>
     <div class="carousel-container">
       <button class="nav prev" aria-label="Previous image">&#10094;</button>
       <div class="carousel-track-container">
@@ -39,49 +41,49 @@
     <li class="carousel-item">
     <div class="image-wrapper">
       <img src="Thumbs/rsos.png" data-full="Publications/pub8.png" alt="second-order MFG">
-      <div class="overlay"><i class="fa-solid fa-plus"></i></div>
+      <button class="overlay" type="button" aria-label="Expand second-order MFG"><i class="fa-solid fa-plus"></i></button>
     </div>
   </li>
   <li class="carousel-item">
     <div class="image-wrapper">
       <img src="Thumbs/bookchap2.jpg" data-full="Publications/pub7.png" alt="Advances in Machine Learning">
-      <div class="overlay"><i class="fa-solid fa-plus"></i></div>
+      <button class="overlay" type="button" aria-label="Expand Advances in Machine Learning"><i class="fa-solid fa-plus"></i></button>
     </div>
   </li>
    <li class="carousel-item">
     <div class="image-wrapper">
       <img src="Thumbs/rspa.png" data-full="Publications/pub6.png" alt="Robust MFG">
-      <div class="overlay"><i class="fa-solid fa-plus"></i></div>
+      <button class="overlay" type="button" aria-label="Expand Robust MFG"><i class="fa-solid fa-plus"></i></button>
     </div>
   </li>
   <li class="carousel-item">
     <div class="image-wrapper">
       <img src="Thumbs/eabe.png" data-full="Publications/pub5.png" alt="Traffic State Estimation">
-      <div class="overlay"><i class="fa-solid fa-plus"></i></div>
+      <button class="overlay" type="button" aria-label="Expand Traffic State Estimation"><i class="fa-solid fa-plus"></i></button>
     </div>
   </li>
   <li class="carousel-item">
     <div class="image-wrapper">
       <img src="Thumbs/eswa.png" data-full="Publications/pub4.png" alt="European Options Pricing">
-      <div class="overlay"><i class="fa-solid fa-plus"></i></div>
+      <button class="overlay" type="button" aria-label="Expand European Options Pricing"><i class="fa-solid fa-plus"></i></button>
     </div>
   </li>
   <li class="carousel-item">
     <div class="image-wrapper">
       <img src="Thumbs/physd.png" data-full="Publications/pub3.png" alt="Conservative Deep Neural Networks">
-      <div class="overlay"><i class="fa-solid fa-plus"></i></div>
+      <button class="overlay" type="button" aria-label="Expand Conservative Deep Neural Networks"><i class="fa-solid fa-plus"></i></button>
     </div>
   </li>
   <li class="carousel-item">
     <div class="image-wrapper">
       <img src="Thumbs/compeco.png" data-full="Publications/pub2.png" alt="Forecasting Stock Indices">
-      <div class="overlay"><i class="fa-solid fa-plus"></i></div>
+      <button class="overlay" type="button" aria-label="Expand Forecasting Stock Indices"><i class="fa-solid fa-plus"></i></button>
     </div>
   </li>
   <li class="carousel-item">
     <div class="image-wrapper">
       <img src="Thumbs/bookchap1.png" data-full="Publications/pub1.png" alt="Machine Learning Assisted Manufacturing">
-      <div class="overlay"><i class="fa-solid fa-plus"></i></div>
+      <button class="overlay" type="button" aria-label="Expand Machine Learning Assisted Manufacturing"><i class="fa-solid fa-plus"></i></button>
     </div>
   </li>
 </ul>
@@ -89,31 +91,32 @@
       <button class="nav next" aria-label="Next image">&#10095;</button>
     </div>
 
+    <div class="topics filters" role="group" aria-label="Filter publications by topic"><button type="button" value="all">All</button><button type="button" value="Traffic">Traffic</button><button type="button" value="Finance">Finance</button><button type="button" value="Cellular">Cellular transport</button><button type="button" value="Manufacturing">Manufacturing</button><small role="status"></small></div>
     <h4>Research Articles</h4>
-    <ol>
-      <li data-link="https://royalsocietypublishing.org/rsos/article/13/8/260615/483068/Physics-informed-adversarial-networks-for">Pande, N. K., Kumar, A., & Gupta, A. K.,Physics-informed adversarial networks for stochastic second-order mean-field games of autonomous traffic. Royal Society Open Science, 13, 260615, 2026.</li>
-      <li data-link="https://royalsocietypublishing.org/rspa/article/482/2337/20250845/481659/Robust-mean-field-game-of-autonomous-vehicles-on">Pande, N. K., Kumar, A., & Gupta, A. K., Robust mean field game of autonomous vehicles on multilane roadways via attention-based adversarial networks. Proceedings of the Royal Society A, 482, 20250845, 2026.</li>
-      <li data-link="https://doi.org/10.1016/j.enganabound.2026.106751">Pande, N. K., Kumar, A., & Kumar Gupta, A. Physics Integrated Adaptive Residual Learning for Traffic State Estimation. Engineering Analysis with Boundary Elements, 188, 106751, 2026.</li>
-      <li data-link="https://doi.org/10.1016/j.eswa.2025.128226">Pande, N. K., Pasricha, P., Kumar, A., & Kumar Gupta, A. European option pricing in regime switching framework via physics-informed residual learning. Expert Systems with Applications, 288, 128226, 2025.</li>
-      <li data-link="https://doi.org/10.1016/j.physd.2024.134415">Pande, N. K., Jain, A., Kumar, A., & Gupta, A. K. Conservative deep neural networks for modeling competition of ribosomes with extended length. Physica D: Nonlinear Phenomena, 470, 134415, 2024.</li>
-      <li data-link="https://doi.org/10.1007/s10614-024-10615-3">Pande, N. K., Kumar, A. & Gupta, A. (2024). Forecasting Stock Indices: Stochastic and Artificial Neural Network Models. Comput Econ 65, 1937–1969.</li>
+    <ol data-filter-list>
+      <li data-tags="Traffic"><a href="https://royalsocietypublishing.org/rsos/article/13/8/260615/483068/Physics-informed-adversarial-networks-for" target="_blank" rel="noopener">Pande, N. K., Kumar, A., & Gupta, A. K.,Physics-informed adversarial networks for stochastic second-order mean-field games of autonomous traffic. Royal Society Open Science, 13, 260615, 2026.</a></li>
+      <li data-tags="Traffic"><a href="https://royalsocietypublishing.org/rspa/article/482/2337/20250845/481659/Robust-mean-field-game-of-autonomous-vehicles-on" target="_blank" rel="noopener">Pande, N. K., Kumar, A., & Gupta, A. K., Robust mean field game of autonomous vehicles on multilane roadways via attention-based adversarial networks. Proceedings of the Royal Society A, 482, 20250845, 2026.</a></li>
+      <li data-tags="Traffic"><a href="https://doi.org/10.1016/j.enganabound.2026.106751" target="_blank" rel="noopener">Pande, N. K., Kumar, A., & Kumar Gupta, A. Physics Integrated Adaptive Residual Learning for Traffic State Estimation. Engineering Analysis with Boundary Elements, 188, 106751, 2026.</a></li>
+      <li data-tags="Finance"><a href="https://doi.org/10.1016/j.eswa.2025.128226" target="_blank" rel="noopener">Pande, N. K., Pasricha, P., Kumar, A., & Kumar Gupta, A. European option pricing in regime switching framework via physics-informed residual learning. Expert Systems with Applications, 288, 128226, 2025.</a></li>
+      <li data-tags="Cellular"><a href="https://doi.org/10.1016/j.physd.2024.134415" target="_blank" rel="noopener">Pande, N. K., Jain, A., Kumar, A., & Gupta, A. K. Conservative deep neural networks for modeling competition of ribosomes with extended length. Physica D: Nonlinear Phenomena, 470, 134415, 2024.</a></li>
+      <li data-tags="Finance"><a href="https://doi.org/10.1007/s10614-024-10615-3" target="_blank" rel="noopener">Pande, N. K., Kumar, A. & Gupta, A. (2024). Forecasting Stock Indices: Stochastic and Artificial Neural Network Models. Comput Econ 65, 1937–1969.</a></li>
     </ol>
 
     <h4>Book Chapters</h4>
-    <ol>
-      <li data-link="https://link.springer.com/chapter/10.1007/978-3-032-22368-5_5">Pande, N. K., Kumar, A., & Gupta, A. K., Advances in Machine Learning for Stochastic Transport: A Perspective of Cellular Biology and Urban Transit Systems. In Shaping AI: Ethics, Society, and the Future of Technology. Springer, Cham</li>
-      <li data-link="https://www.taylorfrancis.com/chapters/edit/10.1201/9781003246466-4/machine-learning-assisted-manufacturing-arvind-gupta-arun-kumar-naman-pande">Gupta, A. K., Kumar, A., & Pande, N. K. (2023). Machine learning assisted manufacturing. In Industry 4.0 (pp. 77–108). CRC Press.</li>
+    <ol data-filter-list>
+      <li data-tags="Traffic Cellular"><a href="https://link.springer.com/chapter/10.1007/978-3-032-22368-5_5" target="_blank" rel="noopener">Pande, N. K., Kumar, A., & Gupta, A. K., Advances in Machine Learning for Stochastic Transport: A Perspective of Cellular Biology and Urban Transit Systems. In Shaping AI: Ethics, Society, and the Future of Technology. Springer, Cham</a></li>
+      <li data-tags="Manufacturing"><a href="https://www.taylorfrancis.com/chapters/edit/10.1201/9781003246466-4/machine-learning-assisted-manufacturing-arvind-gupta-arun-kumar-naman-pande" target="_blank" rel="noopener">Gupta, A. K., Kumar, A., & Pande, N. K. (2023). Machine learning assisted manufacturing. In Industry 4.0 (pp. 77–108). CRC Press.</a></li>
     </ol>
   </section>
 
-  <footer>
-    <p>© 2025 Naman Pande</p>
-  </footer>
+  <a href="#top" class="to-top" aria-label="Back to top" title="Back to top" hidden>↑</a>
+
 
   <div class="fullscreen-overlay">
     <img src="" alt="Expanded view">
   </div>
 
   <script src="pub.js"></script>
+  <script src="../interactions.js"></script>
 </body>
 </html>
