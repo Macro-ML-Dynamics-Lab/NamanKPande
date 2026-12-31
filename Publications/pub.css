@@ -283,52 +283,76 @@ nav.top-right a:hover::after {
     background: #ffffff;
 }
 
-/* General structure (unchanged parts omitted for brevity) */
-
 .carousel-container {
     position: relative;
     width: 100%;
-    height: 300px; /* Increased slightly for better visibility */
+    box-sizing: border-box;
+    padding-inline: 38px;
     margin: 0 auto;
+}
+
+.carousel-track-container {
     overflow: hidden;
-    background-color: transparent;
 }
 
 .carousel-track {
     display: flex;
-    transition: transform 1s ease-in-out;
     list-style: none;
     padding: 0;
     margin: 0;
 }
 
 .carousel-item {
-    min-width: 50%;
+    flex: 0 0 var(--slide-width, 33.333%);
+    min-width: 0;
     box-sizing: border-box;
-    padding: 0 10px; /* More breathing room between items */
+    padding: 0 5px;
+    display: grid;
+    place-items: center;
+}
+
+.carousel-track {
+    height: var(--row-height, 180px);
 }
 
 .image-wrapper {
     position: relative;
-    overflow: hidden;
-    border-radius: 8px;
-    height: 300px; /* Matches container height */
-    background-color: #f9f9f9; /* Fills gaps if image doesn't fit perfectly */
-    border: 1px solid #eee;
+    cursor: zoom-in;
+    width: 100%;
+    height: var(--image-height, 100%);
+    min-height: 0;
+    outline: 1px solid #d4dde5;
+    outline-offset: -1px;
 }
 
 .image-wrapper img {
+    display: block;
     width: 100%;
     height: 100%;
-    display: block;
-    /* FIX: 'contain' ensures the full thumbnail is visible without zooming */
-    object-fit: contain; 
-    transition: transform 0.3s ease;
+    object-fit: contain;
 }
 
-.image-wrapper:hover img {
-    transform: scale(1.02); /* Subtle scale since it's already contained */
+@media (prefers-reduced-motion: reduce) {
+    .carousel-track, .carousel-item, .image-wrapper { transition: none; }
 }
+
+.carousel-container .nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    background: #34495e;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+.carousel-container .prev { left: 0; }
+.carousel-container .next { right: 0; }
 
 /* ---------------- Overlay Fixes ---------------- */
 .overlay {
@@ -384,7 +408,7 @@ nav.top-right a:hover::after {
     border-radius: 10px;
     object-fit: contain; /* Ensures the high-res image is fully visible too */
     box-shadow: 0 0 20px rgba(0,0,0,0.5);
-    animation: fadeIn 0.3s ease;
+
 }
 
 @keyframes fadeIn {
@@ -395,31 +419,6 @@ nav.top-right a:hover::after {
 @keyframes fadeIn {
   from {opacity: 0;}
   to {opacity: 1;}
-}
-
-
-/* Carousel Navigation Buttons */
-.nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background-color: rgba(0, 0, 0, 0.5);
-    border: none;
-    color: white;
-    font-size: 2rem;
-    padding: 0.3rem 0.8rem;
-    cursor: pointer;
-    border-radius: 50%;
-    z-index: 10;
-}
-
-.prev {
-    left: 10px;
-}
-
-.next {
-    right: 10px;
-
 }
 
 
@@ -675,82 +674,6 @@ footer {
 #publications {
     padding: 2rem;
     background: #ffffff;
-}
-
-.carousel-container {
-    position: relative;
-    width: 100%;
-    margin: 0 auto;
-    overflow: hidden;
-    background-color: transparent;
-}
-
-.carousel-track-container {
-    overflow: hidden;
-}
-
-.carousel-track {
-    display: flex;
-    transition: transform 1s ease-in-out;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.carousel-item img, 
-.image-wrapper img {
-    width: 100% !important;   /* Occupy full width of the item */
-    height: 300px !important;  /* Fixed height for the carousel row */
-    border-radius: 8px;
-    display: block;
-    
-    /* CRITICAL: 'contain' shows the WHOLE image without cropping */
-    /* '!important' forces this rule to win over any other hidden styles */
-    object-fit: contain !important; 
-    
-    /* Adds a subtle background so the 'contain' gaps look intentional */
-    background-color: #f4f4f4; 
-    transition: transform 0.3s ease;
-}
-
-/* Ensure the containers match this new height */
-.carousel-container,
-.image-wrapper {
-    height: 300px !important;
-    overflow: hidden;
-    position: relative;
-}
-
-.carousel-item img {
-    width: 100%;
-    height: 450px;
-    border-radius: 8px;
-    object-fit: cover;
-    display: block;
-}
-
-/* Carousel Navigation Buttons */
-.nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background-color: rgba(0, 0, 0, 0.5);
-    border: none;
-    color: white;
-    font-size: 2rem;
-    padding: 0.3rem 0.8rem;
-    cursor: pointer;
-    border-radius: 50%;
-    z-index: 10;
-}
-
-.prev {
-    left: 10px;
-}
-
-.next {
-    right: 10px;
-
 }
 
 /* --- Media Query for Mobile Devices (Screen width up to 600px) --- */
@@ -1067,4 +990,104 @@ footer {
 
 .hamburger.active div:nth-child(3) {
   transform: rotate(-45deg) translateY(-7px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .carousel-track.sliding {
+        transition: transform .68s cubic-bezier(.32,.04,.2,1);
+    }
+    .sliding .carousel-item {
+        transition: flex-basis .68s cubic-bezier(.32,.04,.2,1);
+    }
+    .sliding .image-wrapper {
+        transition: height .68s cubic-bezier(.32,.04,.2,1),
+                    transform .68s ease, opacity .58s ease;
+    }
+    .outside-slide .image-wrapper {
+        transform: translateY(7%) scale(.84);
+        opacity: .15;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .fullscreen-overlay {
+        opacity: 0;
+        transition: opacity .24s ease;
+    }
+    .fullscreen-overlay.preview-open { opacity: 1; }
+    .fullscreen-overlay img {
+        opacity: 0;
+        transform: translate(var(--return-x, 0px), var(--return-y, 0px)) scale(.4);
+        transition: transform .26s cubic-bezier(.4,0,.7,.3), opacity .22s ease;
+    }
+    .fullscreen-overlay.preview-open img {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+        transition: transform .4s cubic-bezier(.2,.8,.2,1), opacity .25s ease;
+    }
+}
+
+/* The header reserves the original space while its banner stays on screen. */
+@media screen {
+    html {
+        --nav-size: 55px;
+        --full-banner: 300px;
+        --small-banner: 64px;
+        scroll-padding-top: calc(var(--nav-size) + var(--small-banner) + 12px);
+    }
+    body > header {
+        height: var(--full-banner);
+        background: transparent;
+    }
+    header nav.top-right { height: var(--nav-size); }
+    header .banner {
+        --progress: 0;
+        --fade: 0;
+        position: fixed;
+        inset: var(--nav-size) 0 auto;
+        z-index: 900;
+        height: var(--banner-height, var(--full-banner));
+        overflow: hidden;
+        text-align: center;
+        box-shadow: 0 3px 12px rgb(0 40 87 / calc(.16 * var(--progress)));
+    }
+    header .banner > :is(h1,h2) {
+        margin: 0;
+        line-height: 1.2;
+        max-width: 96%;
+        text-wrap: balance;
+    }
+    header .banner > h1:only-child {
+        transform: scale(calc(1 - .55 * var(--progress)));
+    }
+    header .banner > h2:first-of-type {
+        font-size: clamp(1.2rem, 5vw, 1.6rem);
+        transform: scale(calc(1 - .1 * var(--progress)));
+    }
+    header .banner > h1:not(:only-child),
+    header .banner > h2 + h2 {
+        position: absolute;
+        opacity: calc(1 - var(--fade));
+        pointer-events: none;
+    }
+    header .banner > h1:not(:only-child) {
+        bottom: calc(50% + 1.9rem);
+        transform: translateY(calc(-18px * var(--fade))) scale(calc(1 - .08 * var(--fade)));
+    }
+    header .banner > h2 + h2 {
+        top: calc(50% + 1.9rem);
+        transform: translateY(calc(14px * var(--fade))) scale(calc(1 - .05 * var(--fade)));
+    }
+}
+@media screen and (max-width: 1080px) {
+    html { --full-banner: 200px; --small-banner: 52px; }
+    header .banner > h1:only-child { transform: scale(calc(1 - .35 * var(--progress))); }
+    header .banner > h1:not(:only-child) {
+        font-size: clamp(1.45rem, 7.4vw, 2rem);
+        bottom: calc(50% + 1.5rem);
+    }
+    header .banner > h2 + h2 { top: calc(50% + 1.5rem); }
+}
+@media screen and (prefers-reduced-motion: reduce) {
+    header .banner > h1:not(:only-child), header .banner > h2 + h2 { transform: none; }
 }
