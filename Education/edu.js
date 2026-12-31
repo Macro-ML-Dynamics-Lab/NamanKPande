@@ -60,3 +60,38 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 });
+
+// Drive the banner from scroll position so scrolling back reverses the transition.
+(() => {
+    const banner = document.querySelector('header .banner');
+    if (!banner) return;
+    let full, compact, pending = false, previous = -1;
+    const smooth = t => t * t * (3 - 2 * t);
+    function paint() {
+        pending = false;
+        const distance = full - compact;
+        const offset = Math.min(distance, Math.max(0, window.scrollY));
+        if (offset === previous) return;
+        previous = offset;
+        const progress = offset / distance;
+        banner.style.setProperty('--banner-height', (full - offset) + 'px');
+        banner.style.setProperty('--progress', smooth(progress));
+        banner.style.setProperty('--fade', smooth(Math.min(1, progress / .6)));
+    }
+    function measure() {
+        const styles = getComputedStyle(document.documentElement);
+        full = parseFloat(styles.getPropertyValue('--full-banner')) || 300;
+        compact = parseFloat(styles.getPropertyValue('--small-banner')) || 64;
+        previous = -1;
+        paint();
+    }
+    window.addEventListener('scroll', () => {
+        if (!pending) {
+            pending = true;
+            requestAnimationFrame(paint);
+        }
+    }, {passive: true});
+    window.addEventListener('resize', measure);
+    window.addEventListener('pageshow', measure);
+    measure();
+})();

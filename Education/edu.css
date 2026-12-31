@@ -1000,3 +1000,45 @@ footer {
 .hamburger.active div:nth-child(3) {
   transform: rotate(-45deg) translateY(-7px);
 }
+
+/* The header reserves the original space while its banner stays on screen. */
+@media screen {
+    html {
+        --nav-size: 55px;
+        --full-banner: 300px;
+        --small-banner: 64px;
+        scroll-padding-top: calc(var(--nav-size) + var(--small-banner) + 12px);
+    }
+    body > header {
+        height: var(--full-banner);
+        background: transparent;
+    }
+    header nav.top-right { height: var(--nav-size); }
+    header .banner {
+        --progress: 0;
+        --fade: 0;
+        position: fixed;
+        inset: var(--nav-size) 0 auto;
+        z-index: 900;
+        height: var(--banner-height, var(--full-banner));
+        overflow: hidden;
+        text-align: center;
+        box-shadow: 0 3px 12px rgb(0 40 87 / calc(.16 * var(--progress)));
+    }
+    header .banner > :is(h1,h2) {
+        margin: 0;
+        line-height: 1.2;
+        max-width: 96%;
+        text-wrap: balance;
+    }
+    /* The decorative SVG shares this banner with the persistent page title. */
+    header .banner > h1 {
+        position: relative;
+        z-index: 1;
+        transform: scale(calc(1 - .55 * var(--progress)));
+    }
+}
+@media screen and (max-width: 1080px) {
+    html { --full-banner: 200px; --small-banner: 52px; }
+    header .banner > h1 { transform: scale(calc(1 - .35 * var(--progress))); }
+}

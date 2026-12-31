@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Naman Pande | Portfolio</title>
+  <title>Education | Naman Pande</title>
 
   <!-- Font Awesome for icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
   <!-- Your CSS -->
   <link rel="stylesheet" href="edu.css">
+  <link rel="stylesheet" href="../interactions.css">
 </head>
 
-<body>
+<body id="top">
   <header>
   <nav class="top-right">
     <!-- Hamburger Menu Button -->
@@ -23,7 +24,7 @@
     <!-- Navigation Links -->
     <div class="nav-links">
       <a href="../index.html">About Me</a>
-      <a href="../Education/Educational_Background.html">Education</a>
+      <a aria-current="page" href="../Education/Educational_Background.html">Education</a>
       <a href="../Publications/Publications.html">Research</a>
       <a href="#TE">Teaching and Experience</a>
     </div>
@@ -31,6 +32,7 @@
 
   <!-- Page Banner -->
   <div class="banner">
+    <svg class="flow-lines" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"></svg>
     <h1>Education</h1>
   </div>
 </header>
@@ -56,28 +58,29 @@
     </div>
 
     <h3>Conferences and Workshops</h3>
-    <ol>
-      <li>Presented the poster titled 'Robust Mean-Field Games of Autonomous Traffic via Physics-Informed Adversarial Networks' at the 2<sup>nd</sup> International Conference on Applied AI and Scientific Machine Learning (CASML-2025) held at the Indian Institute of Science, Bangalore, Karnataka, India (December 2025).</li>
-      <li>Attended the workshop 'Numerical and Machine Learning Techniques for Solving Real-World Differential Equations with MATLAB/Python' held at the Thapar Institute of Technology, Patiala, Punjab, India (August 2025).</li>
-      <li>Attended the GIAN course 'Ribosome Flow Model: Theory and Applications' offered by the Indian Institute of Technology Ropar, Punjab, India (May 2025).</li>
-      <li>Presented a poster titled 'Generative Adversarial Modelling for Second Order Mean Field Games' at the International Conference on Statistical Learning-2025, held at the Indian Institute of Technology Ropar, Punjab, India (March 2025).</li>
-      <li>Completed the GIAN course 'The Role of Stochasticity in Chemical and Biological Processes' offered by the Indian Institute of Technology Ropar, Punjab, India (Dec 2024)</li>
-      <li>Presented a talk titled 'Physics-informed residual learning with Fourier features for traffic state estimation' at the conference 'Traffic and Granular Flow 2024' held at Lyon, France (Dec 2024).</li>
-      <li>Attended the workshop 'AI-MPower: Empowering Educators for a Data Driven Future' organised by ARTPARK and ZenteIQ at the Indian Institute of Science, Bangalore, Karnataka, India (November 2023).</li>
-      <li>Attended the online workshop titled 'Applications of Machine learning in Urban Studies' organised by IIRS and ISRO (Online Mode) (June 2023).</li>
-      <li>Presented a talk titled 'Deep Neural Networks Framework for Learning the Dynamics of Ribosome Flow' at the 'International Conference on Advancements in Mathematics' held at Thapar Institute of Engineering and Technology, Patiala, Punjab, India (September 2023).</li>
-      <li>Completed the GIAN course 'Risky Asset Models with Dependence' offered by the Indian Institute of Technology Ropar, Punjab, India (March 2023).</li>
-      <li>Presented a poster titled 'Stock Price Prediction: Artificial Neural Networks and Stochastic Models' at the Bombay Workshop on Probability and Statistics held at the Indian Institute of Bombay, Mumbai, Maharashtra, India (January 2023).</li>
-      <li>Completed a workshop titled 'Mathematics for Data Science' organised by the Indo-French Centre for Applied Mathematics at the Indian Institute of Science, Bangalore, Karnataka (August 2019).</li>
+    <div class="topics filters" role="group" aria-label="Filter events by year"><button type="button" value="all">All</button><button type="button" value="2025">2025</button><button type="button" value="2024">2024</button><button type="button" value="2023">2023</button><button type="button" value="2019">2019</button><small role="status"></small></div>
+    <ol data-filter-list>
+      <li data-tags="2025">Presented the poster titled 'Robust Mean-Field Games of Autonomous Traffic via Physics-Informed Adversarial Networks' at the 2<sup>nd</sup> International Conference on Applied AI and Scientific Machine Learning (CASML-2025) held at the Indian Institute of Science, Bangalore, Karnataka, India (December 2025).</li>
+      <li data-tags="2025">Attended the workshop 'Numerical and Machine Learning Techniques for Solving Real-World Differential Equations with MATLAB/Python' held at the Thapar Institute of Technology, Patiala, Punjab, India (August 2025).</li>
+      <li data-tags="2025">Attended the GIAN course 'Ribosome Flow Model: Theory and Applications' offered by the Indian Institute of Technology Ropar, Punjab, India (May 2025).</li>
+      <li data-tags="2025">Presented a poster titled 'Generative Adversarial Modelling for Second Order Mean Field Games' at the International Conference on Statistical Learning-2025, held at the Indian Institute of Technology Ropar, Punjab, India (March 2025).</li>
+      <li data-tags="2024">Completed the GIAN course 'The Role of Stochasticity in Chemical and Biological Processes' offered by the Indian Institute of Technology Ropar, Punjab, India (Dec 2024)</li>
+      <li data-tags="2024">Presented a talk titled 'Physics-informed residual learning with Fourier features for traffic state estimation' at the conference 'Traffic and Granular Flow 2024' held at Lyon, France (Dec 2024).</li>
+      <li data-tags="2023">Attended the workshop 'AI-MPower: Empowering Educators for a Data Driven Future' organised by ARTPARK and ZenteIQ at the Indian Institute of Science, Bangalore, Karnataka, India (November 2023).</li>
+      <li data-tags="2023">Attended the online workshop titled 'Applications of Machine learning in Urban Studies' organised by IIRS and ISRO (Online Mode) (June 2023).</li>
+      <li data-tags="2023">Presented a talk titled 'Deep Neural Networks Framework for Learning the Dynamics of Ribosome Flow' at the 'International Conference on Advancements in Mathematics' held at Thapar Institute of Engineering and Technology, Patiala, Punjab, India (September 2023).</li>
+      <li data-tags="2023">Completed the GIAN course 'Risky Asset Models with Dependence' offered by the Indian Institute of Technology Ropar, Punjab, India (March 2023).</li>
+      <li data-tags="2023">Presented a poster titled 'Stock Price Prediction: Artificial Neural Networks and Stochastic Models' at the Bombay Workshop on Probability and Statistics held at the Indian Institute of Bombay, Mumbai, Maharashtra, India (January 2023).</li>
+      <li data-tags="2019">Completed a workshop titled 'Mathematics for Data Science' organised by the Indo-French Centre for Applied Mathematics at the Indian Institute of Science, Bangalore, Karnataka (August 2019).</li>
     </ol>
   </section>
 
-  <footer>
-    <p>© 2025 Naman Pande</p>
-  </footer>
+  <a href="#top" class="to-top" aria-label="Back to top" title="Back to top" hidden>↑</a>
+
 
   <!-- JS for mobile navbar -->
   <script src="edu.js"></script>
+  <script src="../interactions.js"></script>
 </body>
 
 </html>
