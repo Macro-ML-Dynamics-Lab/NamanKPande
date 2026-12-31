@@ -6,56 +6,97 @@ document.addEventListener('DOMContentLoaded', () => {
     const prevButton = document.querySelector('.prev');
     const nextButton = document.querySelector('.next');
 
-    let currentIndex = 0;
-    // For desktop, itemsToShow is 2, for mobile this needs to be adjusted in CSS/JS
-    const itemsToShow = 2; 
-
-    // Function to update carousel position
-    function updateCarousel() {
-        // Calculate item width including the 5px padding on both sides (10px total)
-        // Note: You should check for the window size here for full responsiveness
-        const itemWidth = items[0].getBoundingClientRect().width + 10; 
-        track.style.transform = `translateX(-${currentIndex * itemWidth}px)`;
+    const viewer = document.getElementById('photo-viewer');
+    const expanded = viewer.querySelector('img');
+    let closing = false;
+    function openPreview(thumbnail) {
+        const bounds = thumbnail.getBoundingClientRect();
+        viewer.style.setProperty('--return-x', (bounds.left + bounds.width / 2 - innerWidth / 2) + 'px');
+        viewer.style.setProperty('--return-y', (bounds.top + bounds.height / 2 - innerHeight / 2) + 'px');
+        viewer.showModal();
+        // Commit the starting position before transitioning to the full preview.
+        expanded.getBoundingClientRect();
+        viewer.classList.add('preview-open');
     }
 
-    // Next button click
-    nextButton.addEventListener('click', () => {
-        // Check current screen width to determine the correct max index
-        const actualItemsToShow = window.innerWidth <= 600 ? 1 : itemsToShow; 
+    async function closePreview() {
+        if (closing || !viewer.classList.contains('preview-open')) return;
+        closing = true;
+        viewer.classList.remove('preview-open');
+        expanded.getBoundingClientRect();
+        await Promise.allSettled(expanded.getAnimations().map(animation => animation.finished));
+        viewer.close();
+        closing = false;
+    }
 
-        if (currentIndex < items.length - actualItemsToShow) {
-            currentIndex++;
-            updateCarousel();
-        } else if (currentIndex >= items.length - actualItemsToShow) {
-             currentIndex = 0; // Loop back to start if at the end
-             updateCarousel();
-        }
+    viewer.addEventListener('cancel', event => {
+        event.preventDefault();
+        closePreview();
+    });
+    items.forEach((item, index) => {
+        const frame = item.querySelector('.carousel-frame');
+        const photo = frame.querySelector('img');
+        if (photo.alt) frame.setAttribute('aria-label', 'Expand ' + photo.alt);
+        frame.addEventListener('click', () => {
+            expanded.src = photo.currentSrc || photo.src;
+            expanded.alt = photo.alt || 'Gallery photo ' + (index + 1);
+            openPreview(photo);
+        });
+    });
+    viewer.addEventListener('click', event => {
+        if (event.target !== expanded) closePreview();
     });
 
-    // Prev button click
-    prevButton.addEventListener('click', () => {
-        if (currentIndex > 0) {
-            currentIndex--;
-            updateCarousel();
-        }
-    });
+    const carouselContainer = track.closest('.carousel-container');
+    let currentIndex = 0;
+    const mobile = window.matchMedia('(max-width: 600px)');
+    const tablet = window.matchMedia('(max-width: 800px)');
+    const visibleCount = () => mobile.matches ? 1 : tablet.matches ? 2 : 3;
 
-    // Handle initial load and window resize for carousel itemsToShow and position
-    window.addEventListener('resize', updateCarousel);
-    updateCarousel(); // Initial call to set correct position
+    function lastIndex() {
+        return Math.max(0, items.length - visibleCount());
+    }
 
-    // Optional: Automatic slide every 3 seconds
-    setInterval(() => {
-        const actualItemsToShow = window.innerWidth <= 600 ? 1 : itemsToShow;
+    function updateCarousel() {
+        currentIndex = Math.min(currentIndex, lastIndex());
+        items.forEach((item, index) => {
+            item.inert = index < currentIndex || index >= currentIndex + visibleCount();
+            item.classList.toggle('before-slide', index < currentIndex);
+            item.classList.toggle('after-slide', index >= currentIndex + visibleCount());
+        });
+        const step = 100 / visibleCount();
+        track.style.transform = `translateX(-${currentIndex * step}%)`;
+    }
 
-        if (currentIndex < items.length - actualItemsToShow) {
-            currentIndex++;
-        } else {
-            currentIndex = 0; // loop back to start
-        }
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    function move(direction) {
+        const next = currentIndex + direction;
+        const wrap = next < 0 || next > lastIndex();
+        currentIndex = wrap ? (direction > 0 ? 0 : lastIndex()) : next;
+        // Reset directly at the boundary so the whole strip never races backwards.
+        track.classList.toggle('sliding', !wrap && !reducedMotion.matches);
+        track.getAnimations({ subtree: true }).forEach(animation => {
+            if (animation.id === 'carousel-return') animation.cancel();
+        });
         updateCarousel();
+        if (wrap && !reducedMotion.matches) {
+            items.slice(currentIndex, currentIndex + visibleCount()).forEach((item, i) => {
+                item.animate([
+                    { opacity: 0, transform: 'perspective(800px) rotateY(' + direction * 15 + 'deg) scale(.92)' },
+                    { opacity: 1, transform: 'none' }
+                ], { id: 'carousel-return', duration: 460, delay: 65 * i,
+                     easing: 'cubic-bezier(.22,.7,.25,1)', fill: 'backwards' });
+            });
+        }
+    }
+    nextButton.addEventListener('click', () => move(1));
+    prevButton.addEventListener('click', () => move(-1));
+    mobile.addEventListener('change', updateCarousel);
+    tablet.addEventListener('change', updateCarousel);
+    updateCarousel();
+    setInterval(() => {
+        if (!reducedMotion.matches && !document.hidden && !viewer.open && !carouselContainer.matches(':hover, :has(:focus-visible)')) move(1);
     }, 3000);
-
 
     /* ---------------- Mobile Menu Toggle (Hamburger Logic) ---------------- */
     const hamburger = document.querySelector('.hamburger');
@@ -78,3 +119,38 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+// Drive the banner from scroll position so scrolling back reverses the transition.
+(() => {
+    const banner = document.querySelector('header .banner');
+    if (!banner) return;
+    let full, compact, pending = false, previous = -1;
+    const smooth = t => t * t * (3 - 2 * t);
+    function paint() {
+        pending = false;
+        const distance = full - compact;
+        const offset = Math.min(distance, Math.max(0, window.scrollY));
+        if (offset === previous) return;
+        previous = offset;
+        const progress = offset / distance;
+        banner.style.setProperty('--banner-height', (full - offset) + 'px');
+        banner.style.setProperty('--progress', smooth(progress));
+        banner.style.setProperty('--fade', smooth(Math.min(1, progress / .6)));
+    }
+    function measure() {
+        const styles = getComputedStyle(document.documentElement);
+        full = parseFloat(styles.getPropertyValue('--full-banner')) || 300;
+        compact = parseFloat(styles.getPropertyValue('--small-banner')) || 64;
+        previous = -1;
+        paint();
+    }
+    window.addEventListener('scroll', () => {
+        if (!pending) {
+            pending = true;
+            requestAnimationFrame(paint);
+        }
+    }, {passive: true});
+    window.addEventListener('resize', measure);
+    window.addEventListener('pageshow', measure);
+    measure();
+})();

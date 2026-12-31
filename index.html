@@ -60,30 +60,35 @@
 <section id="gallery">
     <h3>Gallery</h3>
     <div class="carousel-container">
-      <button class="nav prev">&#10094;</button>
+      <button class="nav prev" type="button" aria-label="Previous photo">&#10094;</button>
       <div class="carousel-track-container">
         <ul class="carousel-track">
-          <li class="carousel-item"><img src="index_carousel/16.jpeg"></li>
-          <li class="carousel-item"><img src="index_carousel/15.jpeg"></li>
-          <li class="carousel-item"><img src="index_carousel/14.jpeg"></li>
-          <li class="carousel-item"><img src="index_carousel/13.jpg"></li>
-          <li class="carousel-item"><img src="index_carousel/12.jpg"></li>
-          <li class="carousel-item"><img src="index_carousel/11.jpg"></li>
-          <li class="carousel-item"><img src="index_carousel/8.jpg" alt = 'CASML-2025 Best Poster Award'></li>
-          <li class="carousel-item"><img src="index_carousel/9.JPG" alt = 'CASML-2025 Lightning Talk'></li>
-          <li class="carousel-item"><img src="index_carousel/10.JPG" alt = 'CASML-2025 Poster Presentation'></li>
-          <li class="carousel-item"><img src="index_carousel/1.jpg" alt = 'Unity Run 2025'></li>
-          <li class="carousel-item"><img src="index_carousel/2.jpg"></li>
-          <li class="carousel-item"><img src="index_carousel/3.jpg" alt = 'ICSL-2025'></li>
-          <li class="carousel-item"><img src="index_carousel/4.jpg" ></li>
-          <li class="carousel-item"><img src="index_carousel/5.jpg" alt = 'Unity Run 2025'></li>
-          <li class="carousel-item"><img src="index_carousel/6.jpg"></li>
-          <li class="carousel-item"><img src="index_carousel/7.jpg" alt = 'ICSL-2025'></li>
+          <li class="carousel-item"><button type="button" class="carousel-frame" aria-label="Expand photo 1" aria-haspopup="dialog"><img src="index_carousel/16.jpeg"><span aria-hidden="true">+</span></button></li>
+          <li class="carousel-item"><button type="button" class="carousel-frame" aria-label="Expand photo 2" aria-haspopup="dialog"><img src="index_carousel/15.jpeg"><span aria-hidden="true">+</span></button></li>
+          <li class="carousel-item"><button type="button" class="carousel-frame" aria-label="Expand photo 3" aria-haspopup="dialog"><img src="index_carousel/14.jpeg"><span aria-hidden="true">+</span></button></li>
+          <li class="carousel-item"><button type="button" class="carousel-frame" aria-label="Expand photo 4" aria-haspopup="dialog"><img src="index_carousel/13.jpg"><span aria-hidden="true">+</span></button></li>
+          <li class="carousel-item"><button type="button" class="carousel-frame" aria-label="Expand photo 5" aria-haspopup="dialog"><img src="index_carousel/12.jpg"><span aria-hidden="true">+</span></button></li>
+          <li class="carousel-item"><button type="button" class="carousel-frame" aria-label="Expand photo 6" aria-haspopup="dialog"><img src="index_carousel/11.jpg"><span aria-hidden="true">+</span></button></li>
+          <li class="carousel-item"><button type="button" class="carousel-frame" aria-label="Expand photo 7" aria-haspopup="dialog"><img src="index_carousel/8.jpg" alt = 'CASML-2025 Best Poster Award'><span aria-hidden="true">+</span></button></li>
+          <li class="carousel-item"><button type="button" class="carousel-frame" aria-label="Expand photo 8" aria-haspopup="dialog"><img src="index_carousel/9.JPG" alt = 'CASML-2025 Lightning Talk'><span aria-hidden="true">+</span></button></li>
+          <li class="carousel-item"><button type="button" class="carousel-frame" aria-label="Expand photo 9" aria-haspopup="dialog"><img src="index_carousel/10.JPG" alt = 'CASML-2025 Poster Presentation'><span aria-hidden="true">+</span></button></li>
+          <li class="carousel-item"><button type="button" class="carousel-frame" aria-label="Expand photo 10" aria-haspopup="dialog"><img src="index_carousel/1.jpg" alt = 'Unity Run 2025'><span aria-hidden="true">+</span></button></li>
+          <li class="carousel-item"><button type="button" class="carousel-frame" aria-label="Expand photo 11" aria-haspopup="dialog"><img src="index_carousel/2.jpg"><span aria-hidden="true">+</span></button></li>
+          <li class="carousel-item"><button type="button" class="carousel-frame" aria-label="Expand photo 12" aria-haspopup="dialog"><img src="index_carousel/3.jpg" alt = 'ICSL-2025'><span aria-hidden="true">+</span></button></li>
+          <li class="carousel-item"><button type="button" class="carousel-frame" aria-label="Expand photo 13" aria-haspopup="dialog"><img src="index_carousel/4.jpg" ><span aria-hidden="true">+</span></button></li>
+          <li class="carousel-item"><button type="button" class="carousel-frame" aria-label="Expand photo 14" aria-haspopup="dialog"><img src="index_carousel/5.jpg" alt = 'Unity Run 2025'><span aria-hidden="true">+</span></button></li>
+          <li class="carousel-item"><button type="button" class="carousel-frame" aria-label="Expand photo 15" aria-haspopup="dialog"><img src="index_carousel/6.jpg"><span aria-hidden="true">+</span></button></li>
+          <li class="carousel-item"><button type="button" class="carousel-frame" aria-label="Expand photo 16" aria-haspopup="dialog"><img src="index_carousel/7.jpg" alt = 'ICSL-2025'><span aria-hidden="true">+</span></button></li>
         </ul>
       </div>
-      <button class="nav next">&#10095;</button>
+      <button class="nav next" type="button" aria-label="Next photo">&#10095;</button>
     </div>
   </section>
+
+  <dialog id="photo-viewer" aria-label="Expanded gallery photo">
+    <button type="button" aria-label="Close photo" autofocus>×</button>
+    <img alt="">
+  </dialog>
 
   <section id="contact">
     <h3>Contact</h3>
