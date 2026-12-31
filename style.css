@@ -670,3 +670,4 @@ body:has(#photo-viewer[open]) { overflow: hidden; }
 @media screen and (prefers-reduced-motion: reduce) {
     header .banner > h1:not(:only-child), header .banner > h2 + h2 { transform: none; }
 }
+

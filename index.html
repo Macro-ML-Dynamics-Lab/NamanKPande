@@ -10,8 +10,9 @@
 
   <!-- Your CSS -->
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="interactions.css">
 </head>
-<body>
+<body id="top">
   <header>
     <nav class="top-right">
   <button class="hamburger" aria-label="Toggle navigation menu">
@@ -19,7 +20,7 @@
   </button>
   
   <div class="nav-links">
-    <a href="index.html">About Me</a>
+    <a aria-current="page" href="index.html">About Me</a>
     <a href="Education/Educational_Background.html">Education</a>
     <a href="Publications/Publications.html">Research</a>
     <a href=#TE>Teaching and Experience</a>
@@ -27,8 +28,9 @@
 </nav>
 
     <div class="banner">
+      <svg class="flow-lines" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"></svg>
       <h1>डॉ नमन कृष्ण पांडे</h1>
-      <h2>Dr. Naman Krishna Pande
+      <h2>Dr. Naman Krishna Pande</h2>
       <h2>Mathematician | Researcher | AI & ML Enthusiast</h2>
     </div>
   </header>
@@ -41,24 +43,37 @@
       <p><b>Naman Krishna Pande</b></p>
       <p>Ph.D. Mathematics | Indian Institute of Technology Ropar</p>
       
-      <p>Exploring the intersection of physics, mathematics and machine learning.
-      <p><b>Research Interests</b>:</p>
-      <p>Mathematical modelling, traffic flow modelling, financial mathematics,</p>
-      <p>mean-field games, scientific machine learning, numerical modelling.</p>
+      <p>Exploring the intersection of physics, mathematics and machine learning.</p>
+      <h3 id="topic-title">Research interests</h3>
+      <div class="topics" role="group" aria-labelledby="topic-title">
+        <button type="button" aria-controls="topic-detail" aria-pressed="true">Traffic flow modelling</button>
+        <button type="button" aria-controls="topic-detail" aria-pressed="false">Scientific machine learning</button>
+        <button type="button" aria-controls="topic-detail" aria-pressed="false">Mean-field games</button>
+        <button type="button" aria-controls="topic-detail" aria-pressed="false">Reduced order modelling</button>
+      </div>
+      <div id="topic-detail" aria-live="polite">
+        <div><p>Develop mathematical models to describe, predict, and control how vehicles move along roads and networks</p></div>
+        <div hidden><p>Explore the intersection of physics and machine learning to develop physics-based learning models to solve scientific and engineering problems.</p></div>
+        <div hidden><p>Develop mathematical framework for modeling strategic decision-making in massive populations, where each individual optimizes their actions against the overall crowd distribution rather than tracking every single player.</p></div>
+        <div hidden><p>Develop learning based computational techniques that compresses complex, high-dimensional simulations into fast, low-dimensional approximations while preserving essential system dynamics.</p></div>
+      </div>
     </div>
   </div>
 
    <section id="about">
     <h3>About Me</h3>
     <p>
-        Hello, I am <b>Naman Krishna Pande</b>, Ph.D. in Mathematics</b> from the Department of Mathematics, Indian Institute of Technology Ropar under the joint supervision of <a href="https://www.iitrpr.ac.in/AK/HOME.html" style="color: #025bb5;">Prof. A.K. Gupta</a> and <a href="https://www.iitrpr.ac.in/maths/?p=2864" style="color: #025bb5;">Dr. Arun Kumar</a>. I am pursuing my research in modelling of processes such as stock market, traffic flow and cellular transport via machine learning techniques. I am keenly interested in developing deep learning techniques integrated with physical laws, aiming for interpretable, efficient, and impactful solutions.
+        Hello, I am <b>Naman Krishna Pande</b>, Ph.D. in Mathematics from the Department of Mathematics, Indian Institute of Technology Ropar under the joint supervision of <a href="https://www.iitrpr.ac.in/AK/HOME.html" style="color: #025bb5;">Prof. A.K. Gupta</a> and <a href="https://www.iitrpr.ac.in/maths/?p=2864" style="color: #025bb5;">Dr. Arun Kumar</a>. I am pursuing my research in modelling of processes such as stock market, traffic flow and cellular transport via machine learning techniques. I am keenly interested in developing deep learning techniques integrated with physical laws, aiming for interpretable, efficient, and impactful solutions.
     </p>
     <p>
         Apart from academics, I enjoy long walks and/or long tea breaks, while discussing on politics, religion and technology. I enjoy playing badminton, trekking and watching mixed martial arts. I am currently on a fitness journey and hope to continue working on it.
     </p>
   </section>
 <section id="gallery">
-    <h3>Gallery</h3>
+    <div class="gallery-head">
+      <h3>Gallery</h3>
+      <div class="gallery-controls"><span id="range"></span><button type="button" id="playback">Pause</button></div>
+    </div>
     <div class="carousel-container">
       <button class="nav prev" type="button" aria-label="Previous photo">&#10094;</button>
       <div class="carousel-track-container">
@@ -95,7 +110,11 @@
     <p><strong>Naman Krishna Pande</strong></p>
     <p>Department of Mathematics, Har Gobind Khorana Building</p>
     <p>Indian Institute of Technology Ropar, Punjab, India - 140001</p>
-    <p>Mail to: <a href="mailto:naman.20maz0014@iitrpr.ac.in"><u><i>Naman Krishna Pande</i></u></a></p>
+    <div class="email-row">
+      <a id="email" href="mailto:naman.20maz0014@iitrpr.ac.in">naman.20maz0014@iitrpr.ac.in</a>
+      <button type="button" id="copy-email">Copy email</button>
+      <span role="status" id="copy-status"></span>
+    </div>
 
     <div class="social-links">
       <a href="https://github.com/Macro-ML-Dynamics-Lab?tab=repositories" target="_blank" title="GitHub">
@@ -113,11 +132,13 @@
     </div>
   </section>
 
+  <a href="#top" class="to-top" aria-label="Back to top" title="Back to top" hidden>↑</a>
   <footer>
     <p>© 2025 Naman Pande</p>
   </footer>
 
   <script src="script.js"></script>
+  <script src="interactions.js"></script>
 </body>
 </html>
 

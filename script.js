@@ -64,6 +64,9 @@ document.addEventListener('DOMContentLoaded', () => {
             item.classList.toggle('before-slide', index < currentIndex);
             item.classList.toggle('after-slide', index >= currentIndex + visibleCount());
         });
+        const end = currentIndex + visibleCount();
+        document.querySelector('#range').textContent =
+            (visibleCount() === 1 ? end : (currentIndex + 1) + '–' + end) + ' of ' + items.length;
         const step = 100 / visibleCount();
         track.style.transform = `translateX(-${currentIndex * step}%)`;
     }
@@ -94,8 +97,30 @@ document.addEventListener('DOMContentLoaded', () => {
     mobile.addEventListener('change', updateCarousel);
     tablet.addEventListener('change', updateCarousel);
     updateCarousel();
+    const playback = document.querySelector('#playback');
+    let playing = !reducedMotion.matches;
+    function showPlayback() {
+        playback.textContent = playing ? 'Pause' : 'Play';
+        playback.setAttribute('aria-label', playback.textContent + ' slideshow');
+    }
+    showPlayback();
+    playback.addEventListener('click', () => {
+        playing = !playing;
+        showPlayback();
+    });
+    reducedMotion.addEventListener('change', () => {
+        playing = !reducedMotion.matches;
+        showPlayback();
+    });
+    carouselContainer.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        const frameFocused = track.contains(document.activeElement);
+        move(event.key === 'ArrowRight' ? 1 : -1);
+        if (frameFocused) items[currentIndex].querySelector('button').focus({preventScroll:true});
+    });
     setInterval(() => {
-        if (!reducedMotion.matches && !document.hidden && !viewer.open && !carouselContainer.matches(':hover, :has(:focus-visible)')) move(1);
+        if (playing && !document.hidden && !viewer.open && !carouselContainer.matches(':hover, :has(:focus-visible)')) move(1);
     }, 3000);
 
     /* ---------------- Mobile Menu Toggle (Hamburger Logic) ---------------- */
@@ -154,3 +179,4 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('pageshow', measure);
     measure();
 })();
+
